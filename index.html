@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divya Agro Farms — Farm-Direct Fresh Pork &amp; Livestock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #B84A39;
+      --brand-dark: #8F3527;
+      --brand-soft: #F9ECE8;
+      --sand: #F3E9DF;
+      --cream: #FDF9F5;
+      --ink: #241B17;
+      --muted: #6E5F57;
+      --border: #E8DDD2;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.9rem;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      padding-bottom: 84px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Top bar */
+    .top-strip {
+      background-color: var(--ink);
+      color: #F6EDE4;
+      font-size: 0.8rem;
+    }
+
+    /* Glass navbar */
+    .main-nav {
+      background: rgba(253, 249, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .search-shell {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+    }
+    .search-shell i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    .search-shell input {
+      padding-left: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    .search-shell input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.12);
+    }
+
+    /* Buttons */
+    .btn-brand {
+      background-color: var(--brand);
+      color: #fff;
+      border: 1px solid var(--brand);
+      font-weight: 600;
+    }
+    .btn-brand:hover, .btn-brand:focus {
+      background-color: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #fff;
+    }
+    .btn-soft-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+    .btn-soft-brand:hover {
+      background-color: var(--brand);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at top right, #F6E4D8 0%, #FDF9F5 62%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+    .hero-panel {
+      background: #241B17;
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+    .slot-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+    }
+
+    /* Category Tiles */
+    .cat-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .cat-tile:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+    .cat-tile.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(184, 74, 57, 0.22);
+    }
+    .cat-tile.active .cat-sub { color: rgba(255, 255, 255, 0.82); }
+    .cat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--sand);
+      color: var(--brand-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .cat-tile.active .cat-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    .cat-sub { font-size: 0.72rem; color: var(--muted); }
+
+    /* Product Cards */
+    .prod-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(36, 27, 23, 0.08);
+    }
+    .prod-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #F3E9DF 0%, #EAD9C9 100%);
+      overflow: hidden;
+    }
+    .prod-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .prod-card:hover .prod-media img { transform: scale(1.04); }
+    .prod-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-dark);
+      opacity: 0.55;
+    }
+    .badge-float-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(36, 27, 23, 0.78);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .badge-float-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--brand);
+      border-radius: 0.6rem;
+      overflow: hidden;
+      width: 100%;
+      background: var(--brand-soft);
+    }
+    .qty-stepper button {
+      border: none;
+      background: transparent;
+      color: var(--brand-dark);
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+    }
+    .qty-stepper button:hover { background: var(--brand); color: #fff; }
+    .qty-stepper span { font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+
+    /* Process & B2B Cards */
+    .surface-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Slot radio cards in checkout */
+    .slot-option input { display: none; }
+    .slot-option label {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.82rem;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .slot-option input:checked + label {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
+    /* Mobile Floating Cart Bar */
+    .mobile-cart-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 1030;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 0.95rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 12px 30px rgba(36, 27, 23, 0.28);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Strip -->
+  <div class="top-strip py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-patch-check-fill text-warning me-1"></i>100% Farm-Direct &bull; Grain-Fed Herd &bull; Hygienic Cold-Chain Packing</span>
+      <a id="topWaLink" href="#" target="_blank" class="text-decoration-none text-light fw-semibold">
+        <i class="bi bi-whatsapp text-success me-1"></i>WhatsApp Order Desk
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-lg main-nav sticky-top py-2">
+    <div class="container gap-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" href="#">
+        <span class="brand-mark"><i class="bi bi-shop-window"></i></span>
+        <div class="lh-1">
+          <div id="navFarmName" class="font-display fs-5" style="color: var(--ink);">Divya Agro Farms</div>
+          <small class="text-muted" style="font-size: 0.68rem;">Farm-Direct Store</small>
+        </div>
+      </a>
+
+      <div class="search-shell d-none d-lg-block mx-auto">
+        <i class="bi bi-search"></i>
+        <input type="search" id="desktopSearch" class="form-control form-control-sm" placeholder="Search curry cut, belly, piglets..." />
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="#catalog" class="btn btn-sm btn-link text-decoration-none text-dark d-none d-md-inline fw-medium">Catalog</a>
+        <a href="#b2b" class="btn btn-sm btn-link text-decoration-none text-dark d-none d-md-inline fw-medium">Live Stock &amp; B2B</a>
+        <a href="#standards" class="btn btn-sm btn-link text-decoration-none text-dark d-none d-xl-inline fw-medium">Bio-Security</a>
+        <button class="btn btn-sm btn-brand rounded-pill px-3 py-2 d-flex align-items-center gap-2" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+          <i class="bi bi-bag-fill"></i>
+          <span id="navCartSummary">Cart (0)</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="container mt-3 mt-md-4">
+    <div class="hero-wrap p-4 p-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="eyebrow-pill mb-3">
+            <span class="d-inline-block rounded-circle bg-success" style="width:8px;height:8px;"></span>
+            Live Daily Farm Stock &bull; Updated in Real Time
+          </div>
+          <h1 class="display-5 fw-bold mb-3" style="line-height: 1.1;">
+            Fresh Hygienic Pork Cuts &amp; Healthy Farm Stock, Direct from Our Piggery
+          </h1>
+          <p class="mb-4" style="color: var(--muted); max-width: 540px;">
+            Processed fresh to order under strict bio-security standards. Choose chilled home delivery slots for retail cuts, or request direct farm quotes for weaned piglets and B2B bulk supply.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#catalog" class="btn btn-brand btn-lg rounded-pill px-4">
+              Shop Today's Cuts <i class="bi bi-arrow-down-short ms-1"></i>
+            </a>
+            <a href="#b2b" class="btn btn-soft-brand btn-lg rounded-pill px-4">
+              Piglets &amp; B2B Quotes
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 mt-4 pt-2 small fw-medium" style="color: var(--muted);">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Zero Swill Feed</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Vet-Monitored Herd</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>UPI &amp; COD Accepted</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="small text-uppercase fw-semibold" style="color: #E7A28F; letter-spacing: 0.06em;">Today's Dispatch Schedule</span>
+              <span id="liveAvailableBadge" class="badge bg-success-subtle text-success rounded-pill">Syncing...</span>
+            </div>
+            <div class="vstack gap-2 mb-3">
+              <div class="slot-pill d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small"><i class="bi bi-sunrise text-warning me-2"></i>Morning Slot</div>
+                  <div class="text-white-50" style="font-size: 0.75rem;">Fresh morning cut dispatch</div>
+                </div>
+                <span class="badge bg-light text-dark">7 AM – 10 AM</span>
+              </div>
+              <div class="slot-pill d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small"><i class="bi bi-sunset text-warning me-2"></i>Evening Slot</div>
+                  <div class="text-white-50" style="font-size: 0.75rem;">Chilled doorstep delivery</div>
+                </div>
+                <span class="badge bg-light text-dark">4 PM – 7 PM</span>
+              </div>
+              <div class="slot-pill d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small"><i class="bi bi-geo-alt text-warning me-2"></i>Direct Farm Pickup</div>
+                  <div class="text-white-50" style="font-size: 0.75rem;">Zero delivery fee</div>
+                </div>
+                <span class="badge bg-light text-dark">7 AM – 6 PM</span>
+              </div>
+            </div>
+            <a id="heroWaQuick" href="#" target="_blank" class="btn btn-light btn-sm w-100 fw-semibold rounded-pill py-2">
+              <i class="bi bi-whatsapp text-success me-1"></i>Need Help Ordering? Chat With Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Visual Category Selector -->
+  <section id="catalog" class="container mt-5">
+    <div class="row g-2 g-md-3 mb-4" id="categoryGrid">
+      <div class="col-6 col-md">
+        <button class="cat-tile active" data-cat="all">
+          <span class="cat-icon"><i class="bi bi-grid-fill"></i></span>
+          <div><div class="fw-bold small">All Items</div><div class="cat-sub">Full farm range</div></div>
+        </button>
+      </div>
+      <div class="col-6 col-md">
+        <button class="cat-tile" data-cat="fresh_cuts">
+          <span class="cat-icon"><i class="bi bi-basket2-fill"></i></span>
+          <div><div class="fw-bold small">Fresh Cuts</div><div class="cat-sub">Curry, boneless, belly</div></div>
+        </button>
+      </div>
+      <div class="col-6 col-md">
+        <button class="cat-tile" data-cat="marinated">
+          <span class="cat-icon"><i class="bi bi-fire"></i></span>
+          <div><div class="fw-bold small">Marinated</div><div class="cat-sub">Ready to cook</div></div>
+        </button>
+      </div>
+      <div class="col-6 col-md">
+        <button class="cat-tile" data-cat="livestock">
+          <span class="cat-icon"><i class="bi bi-award-fill"></i></span>
+          <div><div class="fw-bold small">Live Stock</div><div class="cat-sub">Piglets &amp; breeders</div></div>
+        </button>
+      </div>
+      <div class="col-12 col-md">
+        <button class="cat-tile" data-cat="compost">
+          <span class="cat-icon"><i class="bi bi-flower1"></i></span>
+          <div><div class="fw-bold small">Compost</div><div class="cat-sub">Organic farm manure</div></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search (mobile) + Sort bar -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h2 class="h4 fw-bold mb-0" id="catalogHeading">All Farm Products</h2>
+        <small class="text-muted" id="catalogSubtext">Real-time stock synced from farm inventory</small>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-grow-1 flex-md-grow-0 justify-content-end">
+        <div class="search-shell d-lg-none flex-grow-1">
+          <i class="bi bi-search"></i>
+          <input type="search" id="mobileSearch" class="form-control form-control-sm" placeholder="Search items..." />
+        </div>
+        <select id="sortSelect" class="form-select form-select-sm rounded-pill" style="width: auto;">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="catalogGrid" class="row g-3 g-md-4">
+      <div class="col-12 text-center py-5 text-muted">Loading live inventory...</div>
+    </div>
+  </section>
+
+  <!-- Bio-Security & Farm Process -->
+  <section id="standards" class="container mt-5 pt-3">
+    <div class="surface-card p-4 p-md-5">
+      <div class="row align-items-end mb-4">
+        <div class="col-md-8">
+          <span class="text-uppercase small fw-bold" style="color: var(--brand); letter-spacing: 0.06em;">Why Buy Farm-Direct</span>
+          <h2 class="h3 fw-bold mt-1 mb-0">Built on Strict Bio-Security &amp; Clean Nutrition</h2>
+        </div>
+        <div class="col-md-4 text-md-end mt-2 mt-md-0">
+          <small class="text-muted">Every batch traceable straight to our farm</small>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="step-num">01</div>
+          <h3 class="h6 fw-bold">Balanced Grain Feed</h3>
+          <p class="small text-muted mb-0">Scientifically formulated maize, soya, and mineral rations—strictly zero swill or kitchen waste.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="step-num">02</div>
+          <h3 class="h6 fw-bold">Bio-Secure Sheds</h3>
+          <p class="small text-muted mb-0">Controlled visitor access, disinfectant footbaths, clean water lines, and scheduled veterinary checks.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="step-num">03</div>
+          <h3 class="h6 fw-bold">Chilled Clean Packing</h3>
+          <p class="small text-muted mb-0">Cut hygienically on demand and sealed in food-grade packaging to lock in freshness and tenderness.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="step-num">04</div>
+          <h3 class="h6 fw-bold">Direct Farm Value</h3>
+          <p class="small text-muted mb-0">No middlemen markups—transparent per-pack pricing for homes and reliable rates for B2B kitchens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Live Stock & B2B Bulk Inquiry Section -->
+  <section id="b2b" class="container mt-5 pt-2">
+    <div class="surface-card p-4 p-md-5" style="background: linear-gradient(135deg, #241B17 0%, #3E251E 100%); color: #fff; border: none;">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <span class="badge bg-warning text-dark rounded-pill mb-2">Live Animals &amp; Wholesale</span>
+          <h2 class="h3 fw-bold mb-3">Ordering Weaned Piglets, Breeding Stock, or Bulk Supply?</h2>
+          <p class="text-white-50 mb-4">
+            Because livestock weights, vaccination batches, and wholesale volumes vary week to week, send your requirement directly to our farm manager for an immediate quote and dispatch plan.
+          </p>
+          <div class="row g-3 small">
+            <div class="col-sm-6">
+              <div class="slot-pill h-100">
+                <div class="fw-bold mb-1"><i class="bi bi-check2-circle text-warning me-1"></i>Weaned Piglets</div>
+                <div class="text-white-50">Vaccinated, healthy grower batches ready for farm transport.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="slot-pill h-100">
+                <div class="fw-bold mb-1"><i class="bi bi-building text-warning me-1"></i>Hotels &amp; Caterers</div>
+                <div class="text-white-50">Consistent weekly cuts with GST billing and scheduled delivery.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="bg-white text-dark rounded-4 p-4">
+            <h3 class="h5 fw-bold mb-3">Request a Direct Farm Quote</h3>
+            <form id="inlineInquiryForm" class="vstack gap-2">
+              <select class="form-select form-select-sm" id="inqType" required>
+                <option value="piglets">Weaned Piglets</option>
+                <option value="breeding_stock">Breeding Stock (Gilts / Boars)</option>
+                <option value="b2b_bulk">B2B / Hotel / Restaurant Bulk Pork Supply</option>
+              </select>
+              <div class="row g-2">
+                <div class="col-sm-6">
+                  <input type="text" class="form-control form-control-sm" id="inqName" placeholder="Your Name / Business *" required />
+                </div>
+                <div class="col-sm-6">
+                  <input type="tel" class="form-control form-control-sm" id="inqPhone" placeholder="WhatsApp / Phone *" required />
+                </div>
+              </div>
+              <input type="text" class="form-control form-control-sm" id="inqQty" placeholder="Quantity Needed (e.g., 15 piglets or 40 kg/week) *" required />
+              <textarea class="form-control form-control-sm" id="inqNotes" rows="2" placeholder="Location, preferred breed, or target date"></textarea>
+              <div id="inqFeedback" class="small d-none"></div>
+              <button type="submit" id="inqSubmitBtn" class="btn btn-brand w-100 mt-1">
+                Submit Quote Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container mt-5 pt-4 border-top">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted pb-3">
+      <span>&copy; <span id="yearNow"></span> <strong id="footerFarmName">Divya Agro Farms</strong>. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#catalog" class="text-decoration-none text-muted">Catalog</a>
+        <a href="#b2b" class="text-decoration-none text-muted">B2B Inquiries</a>
+        <a href="admin.html" class="text-decoration-none text-muted"><i class="bi bi-shield-lock me-1"></i>Staff Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Cart Bar -->
+  <div id="mobileCartBar" class="mobile-cart-bar d-flex justify-content-between align-items-center d-md-none d-none">
+    <div>
+      <div id="mobCartCount" class="small text-white-50">0 items</div>
+      <div id="mobCartTotal" class="fw-bold fs-6">₹0.00</div>
+    </div>
+    <button class="btn btn-brand btn-sm rounded-pill px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+      View Cart <i class="bi bi-arrow-right ms-1"></i>
+    </button>
+  </div>
+
+  <!-- Checkout Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas" style="width: 440px; max-width: 100vw;">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <h5 class="offcanvas-title font-display fw-bold mb-0">Your Farm Basket</h5>
+        <small class="text-muted">Live stock reserved when you confirm</small>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsList" class="mb-3"></div>
+
+      <div id="checkoutSection" class="mt-auto border-top pt-3 d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted fw-semibold">Order Total</span>
+          <span id="cartTotal" class="fs-4 fw-bold" style="color: var(--brand-dark);">₹0.00</span>
+        </div>
+
+        <form id="checkoutForm" class="vstack gap-2">
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="text" class="form-control form-control-sm" id="custName" placeholder="Full Name *" required />
+            </div>
+            <div class="col-6">
+              <input type="tel" class="form-control form-control-sm" id="custPhone" placeholder="Phone / WhatsApp *" pattern="[0-9+\-\s]{10,15}" required />
+            </div>
+          </div>
+          <textarea class="form-control form-control-sm" id="custAddress" rows="2" placeholder="House No, Area, Landmark *" required></textarea>
+
+          <div class="small fw-semibold mt-1">Select Delivery Slot</div>
+          <div class="row g-2">
+            <div class="col-4 slot-option">
+              <input type="radio" name="deliverySlot" id="slotMorn" value="Morning (7:00 AM - 10:00 AM)" checked />
+              <label for="slotMorn" class="text-center">Morning<br><span class="text-muted" style="font-size:0.7rem;">7–10 AM</span></label>
+            </div>
+            <div class="col-4 slot-option">
+              <input type="radio" name="deliverySlot" id="slotEve" value="Evening (4:00 PM - 7:00 PM)" />
+              <label for="slotEve" class="text-center">Evening<br><span class="text-muted" style="font-size:0.7rem;">4–7 PM</span></label>
+            </div>
+            <div class="col-4 slot-option">
+              <input type="radio" name="deliverySlot" id="slotPick" value="Farm Pickup" />
+              <label for="slotPick" class="text-center">Pickup<br><span class="text-muted" style="font-size:0.7rem;">At Farm</span></label>
+            </div>
+          </div>
+
+          <div class="small fw-semibold mt-1">Payment Method</div>
+          <div class="d-flex gap-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payMode" id="payCOD" value="COD" checked />
+              <label class="form-check-label small" for="payCOD">Cash on Delivery</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payMode" id="payUPI" value="UPI" />
+              <label class="form-check-label small" for="payUPI">Pay via UPI QR</label>
+            </div>
+          </div>
+
+          <!-- Dynamic UPI QR Box -->
+          <div id="upiBox" class="border rounded-3 p-3 bg-light text-center d-none">
+            <img id="upiQrImg" src="" alt="Scan UPI QR" class="rounded border bg-white p-1 mb-2" width="144" height="144" />
+            <div class="small">UPI ID: <strong id="upiDisplay"></strong></div>
+            <a id="upiDeepLink" href="#" class="btn btn-outline-dark btn-sm rounded-pill mt-1 mb-2">
+              <i class="bi bi-phone me-1"></i>Open UPI App
+            </a>
+            <input type="text" class="form-control form-control-sm" id="upiRef" placeholder="Enter 12-digit UPI UTR / Reference No." />
+          </div>
+
+          <div id="checkoutError" class="alert alert-danger small py-2 mb-0 d-none"></div>
+          <button type="submit" id="placeOrderBtn" class="btn btn-brand w-100 py-2 rounded-pill mt-1">
+            Confirm &amp; Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Success View -->
+      <div id="orderSuccessBox" class="text-center py-4 d-none">
+        <i class="bi bi-check-circle-fill text-success display-4"></i>
+        <h5 class="font-display fw-bold mt-2">Order Confirmed!</h5>
+        <p class="small text-muted mb-1">Order Number: <strong id="confirmedOrderNum"></strong></p>
+        <p class="small text-muted mb-3">Total Payable: <strong id="confirmedTotal"></strong></p>
+        <a id="waConfirmBtn" href="#" target="_blank" class="btn btn-success btn-sm rounded-pill w-100 py-2 mb-2">
+          <i class="bi bi-whatsapp me-1"></i>Send Confirmation on WhatsApp
+        </a>
+        <button class="btn btn-outline-secondary btn-sm rounded-pill w-100" id="newOrderResetBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { supabase, APP_CONFIG, escapeHtml, formatMoney } from './config.js';
+
+    // Brand bindings
+    document.getElementById('navFarmName').textContent = APP_CONFIG.farmName;
+    document.getElementById('footerFarmName').textContent = APP_CONFIG.farmName;
+    document.getElementById('upiDisplay').textContent = APP_CONFIG.upiId;
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    const generalWaUrl = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hi ${APP_CONFIG.farmName}, I would like to know today's availability.`)}`;
+    document.getElementById('topWaLink').href = generalWaUrl;
+    document.getElementById('heroWaQuick').href = generalWaUrl;
+
+    let products = [];
+    let activeCategory = 'all';
+    let searchTerm = '';
+    let sortMode = 'featured';
+    let cart = JSON.parse(localStorage.getItem('farm_cart') || '[]');
+
+    const categoryMeta = {
+      all: { title: 'All Farm Products', label: 'Farm Direct' },
+      fresh_cuts: { title: 'Fresh Pork Cuts', label: 'Fresh Cut' },
+      marinated: { title: 'Marinated Specialties', label: 'Marinated' },
+      livestock: { title: 'Live Piglets & Breeding Stock', label: 'Live Stock' },
+      compost: { title: 'Organic Farm Compost', label: 'Compost' }
+    };
+
+    async function loadProducts() {
+      const { data, error } = await supabase
+        .from('product_stock')
+        .select('*')
+        .eq('is_active', true)
+        .order('category')
+        .order('name');
+
+      if (error) {
+        document.getElementById('catalogGrid').innerHTML =
+          `<div class="col-12"><div class="alert alert-danger">Could not load catalog: ${escapeHtml(error.message)}</div></div>`;
+        return;
+      }
+
+      products = data || [];
+      const inStockCount = products.filter(p => Number(p.stock_qty) > 0).length;
+      document.getElementById('liveAvailableBadge').textContent = `${inStockCount} Items Ready Today`;
+
+      // Sync cart quantities against latest live stock
+      cart = cart
+        .map(item => {
+          const live = products.find(p => p.id === item.id);
+          if (!live || Number(live.stock_qty) <= 0) return null;
+          return {
+            ...item,
+            name: live.name,
+            price: Number(live.price),
+            unit: live.unit,
+            qty: Math.min(item.qty, Number(live.stock_qty))
+          };
+        })
+        .filter(Boolean);
+      localStorage.setItem('farm_cart', JSON.stringify(cart));
+
+      renderCatalog();
+      renderCart();
+    }
+
+    function getCartQty(productId) {
+      const found = cart.find(c => c.id === productId);
+      return found ? found.qty : 0;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      let list = [...products];
+
+      if (activeCategory !== 'all') {
+        list = list.filter(p => p.category === activeCategory);
+      }
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.unit || '').toLowerCase().includes(q)
+        );
+      }
+      if (sortMode === 'price_asc') {
+        list.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (sortMode === 'price_desc') {
+        list.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      document.getElementById('catalogHeading').textContent = categoryMeta[activeCategory]?.title || 'Farm Products';
+      document.getElementById('catalogSubtext').textContent = `Showing ${list.length} item${list.length === 1 ? '' : 's'} • Live farm inventory`;
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-search fs-2 text-muted d-block mb-2"></i>
+            <div class="fw-semibold">No matching items found</div>
+            <small class="text-muted">Try clearing your search or switching categories.</small>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const qtyAvailable = Number(p.stock_qty);
+        const outOfStock = qtyAvailable <= 0;
+        const inCartQty = getCartQty(p.id);
+        const catLabel = categoryMeta[p.category]?.label || p.category;
+
+        const mediaHtml = p.image_url
+          ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />`
+          : `<div class="prod-placeholder">
+               <i class="bi bi-basket2 fs-1 mb-1"></i>
+               <span class="small fw-semibold">${escapeHtml(catLabel)}</span>
+             </div>`;
+
+        let stockPill = `<span class="badge-float-right bg-white text-success shadow-sm">${qtyAvailable} in stock</span>`;
+        if (outOfStock) {
+          stockPill = `<span class="badge-float-right bg-secondary text-white">Sold Out</span>`;
+        } else if (qtyAvailable < 6) {
+          stockPill = `<span class="badge-float-right bg-warning text-dark">Only ${qtyAvailable} left</span>`;
+        }
+
+        let actionHtml = '';
+        if (p.is_inquiry_only) {
+          actionHtml = `
+            <button class="btn btn-soft-brand btn-sm w-100 rounded-pill py-2" data-inquire="${escapeHtml(p.name)}">
+              <i class="bi bi-chat-left-text me-1"></i>Request Farm Quote
+            </button>`;
+        } else if (outOfStock) {
+          actionHtml = `<button class="btn btn-light btn-sm w-100 rounded-pill py-2 text-muted" disabled>Currently Sold Out</button>`;
+        } else if (inCartQty > 0) {
+          actionHtml = `
+            <div class="qty-stepper">
+              <button type="button" data-dec="${p.id}" aria-label="Decrease quantity">&minus;</button>
+              <span>${inCartQty} in cart</span>
+              <button type="button" data-inc="${p.id}" aria-label="Increase quantity">+</button>
+            </div>`;
+        } else {
+          actionHtml = `
+            <button class="btn btn-brand btn-sm w-100 rounded-pill py-2" data-add="${p.id}">
+              <i class="bi bi-plus-lg me-1"></i>Add to Cart
+            </button>`;
+        }
+
+        const priceHtml = p.is_inquiry_only
+          ? `<div class="fw-bold text-secondary">Live Market Rate</div><small class="text-muted">Per ${escapeHtml(p.unit)}</small>`
+          : `<div class="d-flex align-items-baseline gap-1">
+               <span class="fs-5 fw-bold" style="color: var(--ink);">${formatMoney(p.price)}</span>
+               <small class="text-muted">/ ${escapeHtml(p.unit)}</small>
+             </div>`;
+
+        return `
+          <div class="col-sm-6 col-lg-4">
+            <article class="prod-card">
+              <div class="prod-media">
+                ${mediaHtml}
+                <span class="badge-float-left">${escapeHtml(catLabel)}</span>
+                ${stockPill}
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <h3 class="h6 fw-bold mb-2 font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif;">${escapeHtml(p.name)}</h3>
+                <div class="mb-3">${priceHtml}</div>
+                <div class="mt-auto">${actionHtml}</div>
+              </div>
+            </article>
+          </div>`;
+      }).join('');
+    }
+
+    function saveCart() {
+      localStorage.setItem('farm_cart', JSON.stringify(cart));
+      renderCatalog();
+      renderCart();
+    }
+
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || Number(prod.stock_qty) <= 0) return;
+
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty < Number(prod.stock_qty)) existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, unit: prod.unit, price: Number(prod.price), qty: 1 });
+      }
+      saveCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      const prod = products.find(p => p.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (prod && item.qty > Number(prod.stock_qty)) item.qty = Number(prod.stock_qty);
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== productId);
+      saveCart();
+    }
+
+    function updateUpiQr(total) {
+      const upiUri = `upi://pay?pa=${encodeURIComponent(APP_CONFIG.upiId)}&pn=${encodeURIComponent(APP_CONFIG.farmName)}&am=${total.toFixed(2)}&cu=INR`;
+      document.getElementById('upiDeepLink').href = upiUri;
+      document.getElementById('upiQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById('navCartSummary').textContent = count > 0
+        ? `${count} • ${formatMoney(total)}`
+        : 'Cart (0)';
+
+      // Mobile sticky bar
+      const mobBar = document.getElementById('mobileCartBar');
+      mobBar.classList.toggle('d-none', count === 0);
+      document.getElementById('mobCartCount').textContent = `${count} item${count === 1 ? '' : 's'} in basket`;
+      document.getElementById('mobCartTotal').textContent = formatMoney(total);
+
+      const listEl = document.getElementById('cartItemsList');
+      const checkoutEl = document.getElementById('checkoutSection');
+      const successEl = document.getElementById('orderSuccessBox');
+
+      if (!successEl.classList.contains('d-none')) return;
+
+      if (!cart.length) {
+        listEl.innerHTML = `
+          <div class="text-center py-5 text-muted">
+            <i class="bi bi-bag fs-1 d-block mb-2 opacity-25"></i>
+            <div class="fw-semibold">Your farm basket is empty</div>
+            <small>Add fresh cuts or organic compost to start an order.</small>
+          </div>`;
+        checkoutEl.classList.add('d-none');
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div class="pe-2">
+            <div class="fw-semibold small">${escapeHtml(item.name)}</div>
+            <small class="text-muted">${formatMoney(item.price)} &times; ${item.qty} (${escapeHtml(item.unit)})</small>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" data-dec="${item.id}">&minus;</button>
+              <span class="btn btn-light disabled fw-bold">${item.qty}</span>
+              <button class="btn btn-outline-secondary" data-inc="${item.id}">+</button>
+            </div>
+            <span class="fw-semibold small text-end" style="min-width: 68px;">${formatMoney(item.price * item.qty)}</span>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('cartTotal').textContent = formatMoney(total);
+      updateUpiQr(total);
+      checkoutEl.classList.remove('d-none');
+    }
+
+    // Category filter clicks
+    document.getElementById('categoryGrid').addEventListener('click', e => {
+      const tile = e.target.closest('.cat-tile');
+      if (!tile) return;
+      document.querySelectorAll('.cat-tile').forEach(t => t.classList.remove('active'));
+      tile.classList.add('active');
+      activeCategory = tile.dataset.cat;
+      renderCatalog();
+    });
+
+    // Search & sort
+    function handleSearch(val) {
+      searchTerm = val.trim();
+      document.getElementById('desktopSearch').value = val;
+      document.getElementById('mobileSearch').value = val;
+      renderCatalog();
+    }
+    document.getElementById('desktopSearch').addEventListener('input', e => handleSearch(e.target.value));
+    document.getElementById('mobileSearch').addEventListener('input', e => handleSearch(e.target.value));
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      sortMode = e.target.value;
+      renderCatalog();
+    });
+
+    // Catalog clicks (Add / Stepper / Inquire)
+    document.getElementById('catalogGrid').addEventListener('click', e => {
+      const addBtn = e.target.closest('button[data-add]');
+      if (addBtn) return addToCart(addBtn.dataset.add);
+
+      const incBtn = e.target.closest('button[data-inc]');
+      if (incBtn) return updateQty(incBtn.dataset.inc, 1);
+
+      const decBtn = e.target.closest('button[data-dec]');
+      if (decBtn) return updateQty(decBtn.dataset.dec, -1);
+
+      const inqBtn = e.target.closest('button[data-inquire]');
+      if (inqBtn) {
+        document.getElementById('inqNotes').value = `Requesting live quote for: ${inqBtn.dataset.inquire}`;
+        document.getElementById('b2b').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('inqName').focus();
+      }
+    });
+
+    // Cart drawer +/- clicks
+    document.getElementById('cartItemsList').addEventListener('click', e => {
+      const inc = e.target.closest('button[data-inc]');
+      const dec = e.target.closest('button[data-dec]');
+      if (inc) updateQty(inc.dataset.inc, 1);
+      if (dec) updateQty(dec.dataset.dec, -1);
+    });
+
+    // Toggle UPI QR box
+    document.querySelectorAll('input[name="payMode"]').forEach(r => {
+      r.addEventListener('change', () => {
+        const isUpi = document.getElementById('payUPI').checked;
+        document.getElementById('upiBox').classList.toggle('d-none', !isUpi);
+      });
+    });
+
+    // Checkout submission (atomic Supabase RPC)
+    document.getElementById('checkoutForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errBox = document.getElementById('checkoutError');
+      const btn = document.getElementById('placeOrderBtn');
+      errBox.classList.add('d-none');
+      btn.disabled = true;
+      btn.textContent = 'Confirming order...';
+
+      const slot = document.querySelector('input[name="deliverySlot"]:checked').value;
+      const payMode = document.querySelector('input[name="payMode"]:checked').value;
+
+      const { data, error } = await supabase.rpc('place_retail_order', {
+        p_customer_name: document.getElementById('custName').value.trim(),
+        p_phone: document.getElementById('custPhone').value.trim(),
+        p_delivery_address: document.getElementById('custAddress').value.trim(),
+        p_delivery_slot: slot,
+        p_payment_mode: payMode,
+        p_payment_ref: payMode === 'UPI' ? document.getElementById('upiRef').value.trim() : null,
+        p_items: cart.map(i => ({ product_id: i.id, qty: i.qty }))
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Confirm & Place Order';
+
+      if (error) {
+        errBox.textContent = error.message;
+        errBox.classList.remove('d-none');
+        await loadProducts();
+        return;
+      }
+
+      document.getElementById('confirmedOrderNum').textContent = data.order_number;
+      document.getElementById('confirmedTotal').textContent = formatMoney(data.total_amount);
+
+      const waText = encodeURIComponent(
+        `Hi ${APP_CONFIG.farmName}, order ${data.order_number} confirmed for ${formatMoney(data.total_amount)}. Slot: ${slot}.`
+      );
+      document.getElementById('waConfirmBtn').href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${waText}`;
+
+      cart = [];
+      localStorage.removeItem('farm_cart');
+      document.getElementById('cartItemsList').innerHTML = '';
+      document.getElementById('checkoutSection').classList.add('d-none');
+      document.getElementById('orderSuccessBox').classList.remove('d-none');
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('upiBox').classList.add('d-none');
+      await loadProducts();
+    });
+
+    document.getElementById('newOrderResetBtn').addEventListener('click', () => {
+      document.getElementById('orderSuccessBox').classList.add('d-none');
+      renderCart();
+      bootstrap.Offcanvas.getInstance(document.getElementById('cartCanvas'))?.hide();
+    });
+
+    // Inline Livestock / B2B Inquiry submission (no .select() chained for anon safety)
+    document.getElementById('inlineInquiryForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('inqSubmitBtn');
+      const feedback = document.getElementById('inqFeedback');
+      btn.disabled = true;
+      feedback.classList.add('d-none');
+
+      const { error } = await supabase.from('inquiries').insert([{
+        inquiry_type: document.getElementById('inqType').value,
+        name: document.getElementById('inqName').value.trim(),
+        phone: document.getElementById('inqPhone').value.trim(),
+        quantity_needed: document.getElementById('inqQty').value.trim(),
+        notes: document.getElementById('inqNotes').value.trim()
+      }]);
+
+      btn.disabled = false;
+      feedback.classList.remove('d-none', 'text-danger', 'text-success');
+      if (error) {
+        feedback.classList.add('text-danger');
+        feedback.textContent = error.message;
+      } else {
+        feedback.classList.add('text-success');
+        feedback.textContent = 'Quote request received! Our farm manager will call you shortly.';
+        document.getElementById('inlineInquiryForm').reset();
+      }
+    });
+
+    // Real-time stock sync
+    supabase
+      .channel('storefront-stock-v2')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'product_stock' }, loadProducts)
+      .subscribe();
+
+    loadProducts();
+  </script>
+</body>
+</html>
