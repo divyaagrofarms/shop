@@ -9,8 +9,8 @@ export const APP_CONFIG = {
 };
 
 export const supabase = createClient(
-  'https://ubjtrwjwekxbgczvqqsa.supabase.co',
-  '2b495c83-a1c7-48f1-b770-5ba86db2ca22'
+  '',
+  ''
 );
 
 export function escapeHtml(str = '') {
