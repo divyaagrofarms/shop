@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Operations — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #B84A39;
+      --brand-dark: #8F3527;
+      --brand-soft: #F9ECE8;
+      --sand: #F3E9DF;
+      --cream: #FDF9F5;
+      --ink: #241B17;
+      --muted: #6E5F57;
+      --border: #E8DDD2;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .admin-nav {
+      background: rgba(253, 249, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-brand {
+      background-color: var(--brand);
+      color: #fff;
+      border: 1px solid var(--brand);
+      font-weight: 600;
+    }
+    .btn-brand:hover, .btn-brand:focus {
+      background-color: var(--brand-dark);
+      border-color: var(--brand-dark);
+      color: #fff;
+    }
+    .btn-soft-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid transparent;
+      font-weight: 600;
+    }
+    .btn-soft-brand:hover {
+      background-color: var(--brand);
+      color: #fff;
+    }
+
+    .surface-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* Pill Tabs */
+    .ops-tabs {
+      background: var(--sand);
+      padding: 0.3rem;
+      border-radius: 999px;
+      display: inline-flex;
+      gap: 0.25rem;
+      border: 1px solid var(--border);
+    }
+    .ops-tabs .nav-link {
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.45rem 1.15rem;
+      border: none;
+    }
+    .ops-tabs .nav-link.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(184, 74, 57, 0.22);
+    }
+
+    .table-shell {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .table thead th {
+      background: #F9F4EE;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      padding-top: 0.8rem;
+      padding-bottom: 0.8rem;
+    }
+    .table tbody td {
+      border-color: #F2EAE2;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .stock-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.55rem;
+      object-fit: cover;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Live pulse dot */
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #198754;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.2);
+    }
+
+    /* Printable Receipt Styling */
+    .receipt-paper {
+      background: #fff;
+      border: 1px solid #d9d2cb;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      color: #111;
+      font-size: 0.86rem;
+    }
+    .receipt-divider {
+      border-top: 1px dashed #c7bdb3;
+      margin: 0.9rem 0;
+    }
+
+    @media print {
+      @page { margin: 10mm; }
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body > *:not(#printPortal) {
+        display: none !important;
+      }
+      #printPortal {
+        display: block !important;
+      }
+      .receipt-paper {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        font-size: 12px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dedicated Print Portal (hidden on screen, shown only while printing) -->
+  <div id="printPortal" class="d-none"></div>
+
+  <!-- Login View -->
+  <div id="loginView" class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
+    <div class="surface-card shadow-sm p-4 p-md-5" style="max-width: 410px; width: 100%;">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="brand-mark"><i class="bi bi-shield-lock"></i></span>
+        <div>
+          <h4 class="font-display fw-bold mb-0" id="loginFarmName">Divya Agro Farms</h4>
+          <small class="text-muted">Staff Operations Portal</small>
+        </div>
+      </div>
+      <p class="small text-muted mb-4">Sign in with your assigned Admin or Manager credentials to manage live orders, stock, and billing.</p>
+      <form id="loginForm" class="vstack gap-3">
+        <div>
+          <label class="form-label small fw-semibold mb-1">Email Address</label>
+          <input type="email" class="form-control" id="loginEmail" placeholder="staff@farm.com" required />
+        </div>
+        <div>
+          <label class="form-label small fw-semibold mb-1">Password</label>
+          <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+        </div>
+        <div id="loginError" class="alert alert-danger small py-2 mb-0 d-none"></div>
+        <button type="submit" id="loginBtn" class="btn btn-brand rounded-pill py-2 w-100">Sign In to Dashboard</button>
+      </form>
+      <div class="text-center mt-3">
+        <a href="index.html" class="small text-decoration-none" style="color: var(--brand-dark);">
+          <i class="bi bi-arrow-left me-1"></i>Back to Storefront
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard View -->
+  <div id="dashboardView" class="d-none">
+    <nav class="navbar admin-nav sticky-top py-2 px-2 px-md-4">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center gap-2">
+          <span class="brand-mark"><i class="bi bi-shop-window"></i></span>
+          <div class="lh-1">
+            <div class="font-display fw-bold fs-6" id="navFarmName">Divya Agro Farms</div>
+            <div class="d-flex align-items-center gap-2 mt-1">
+              <span id="roleBadge" class="badge rounded-pill" style="background: var(--ink); font-size: 0.65rem;"></span>
+              <span class="small text-success fw-semibold" style="font-size: 0.7rem;">
+                <span class="live-dot me-1"></span>Live Sync
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span id="staffName" class="small text-muted d-none d-lg-inline me-1"></span>
+          <button id="refreshNowBtn" class="btn btn-sm btn-soft-brand rounded-pill px-3" title="Refresh data">
+            <i class="bi bi-arrow-clockwise"></i><span class="d-none d-sm-inline ms-1">Refresh</span>
+          </button>
+          <a href="index.html" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+            <i class="bi bi-box-arrow-up-right"></i><span class="d-none d-md-inline ms-1">Storefront</span>
+          </a>
+          <button id="logoutBtn" class="btn btn-sm btn-outline-danger rounded-pill px-3">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container-fluid py-4 px-3 px-md-4" style="max-width: 1400px;">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+          <div class="kpi-card">
+            <div>
+              <div class="small text-muted fw-medium">Pending Orders</div>
+              <div id="kpiPending" class="font-display fs-2 fw-bold mt-1">0</div>
+              <small class="text-muted">Needs confirmation</small>
+            </div>
+            <span class="kpi-icon"><i class="bi bi-bag-check"></i></span>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="kpi-card">
+            <div>
+              <div class="small text-muted fw-medium">Today's Revenue</div>
+              <div id="kpiRevenue" class="font-display fs-2 fw-bold mt-1">₹0.00</div>
+              <small class="text-muted">Excludes cancelled</small>
+            </div>
+            <span class="kpi-icon"><i class="bi bi-currency-rupee"></i></span>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="kpi-card">
+            <div>
+              <div class="small text-muted fw-medium">Open Inquiries</div>
+              <div id="kpiInquiries" class="font-display fs-2 fw-bold mt-1">0</div>
+              <small class="text-muted">Piglets &amp; B2B leads</small>
+            </div>
+            <span class="kpi-icon"><i class="bi bi-chat-dots"></i></span>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="kpi-card">
+            <div>
+              <div class="small text-muted fw-medium">Low Stock Alerts</div>
+              <div id="kpiLowStock" class="font-display fs-2 fw-bold mt-1 text-danger">0</div>
+              <small class="text-muted">Active items under 5</small>
+            </div>
+            <span class="kpi-icon"><i class="bi bi-exclamation-triangle"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <ul class="nav ops-tabs" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabOrders">
+              <i class="bi bi-receipt me-1"></i>Orders
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabStock">
+              <i class="bi bi-box-seam me-1"></i>Daily Stock
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabInquiries">
+              <i class="bi bi-people me-1"></i>Inquiries
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tab-content">
+        <!-- ORDERS TAB -->
+        <div class="tab-pane fade show active" id="tabOrders">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap gap-2 flex-grow-1">
+              <input type="search" id="orderSearch" class="form-control form-control-sm rounded-pill" style="max-width: 260px;" placeholder="Search order #, name, phone..." />
+              <select id="orderFilter" class="form-select form-select-sm rounded-pill" style="max-width: 190px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Packed">Packed</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <button id="exportCsvBtn" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+              <i class="bi bi-filetype-csv me-1"></i>Export CSV
+            </button>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead>
+                  <tr>
+                    <th>Order Details</th>
+                    <th>Customer &amp; Slot</th>
+                    <th>Items</th>
+                    <th>Payment</th>
+                    <th style="width: 165px;">Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAILY STOCK TAB -->
+        <div class="tab-pane fade" id="tabStock">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="small text-muted">
+              <i class="bi bi-info-circle me-1"></i>Managers update stock &amp; availability; Admins also manage prices, photos, and new items.
+            </span>
+            <button id="openAddProductBtn" class="btn btn-brand btn-sm rounded-pill px-3 d-none" data-bs-toggle="modal" data-bs-target="#addProductModal">
+              <i class="bi bi-plus-lg me-1"></i>Add Product
+            </button>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th style="width: 120px;">Price (₹)</th>
+                    <th style="width: 110px;">Stock Qty</th>
+                    <th>Visible</th>
+                    <th class="text-end">Save</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- INQUIRIES TAB -->
+        <div class="tab-pane fade" id="tabInquiries">
+          <div class="table-shell">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0 small">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Contact</th>
+                    <th>Quantity &amp; Notes</th>
+                    <th style="width: 150px;">Status</th>
+                    <th class="text-end">WhatsApp</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Printable GST Order Receipt Modal -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow" style="border-radius: 1rem;">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title font-display fw-bold mb-0">Customer GST Receipt</h5>
+            <small class="text-muted">Adjust tax mode or customer GSTIN before printing / saving as PDF</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body bg-light">
+          <!-- Receipt Controls Toolbar -->
+          <div class="row g-2 mb-3 align-items-end">
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold mb-1">GST Calculation Mode</label>
+              <select id="gstModeSelect" class="form-select form-select-sm">
+                <option value="0">0% Exempt (Fresh Unpackaged Meat — Bill of Supply)</option>
+                <option value="5_incl">5% GST Inclusive (2.5% CGST + 2.5% SGST)</option>
+                <option value="5_excl">5% GST Added Extra (2.5% CGST + 2.5% SGST)</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold mb-1">Buyer GSTIN (Optional B2B)</label>
+              <input type="text" id="buyerGstinInput" class="form-control form-control-sm text-uppercase" placeholder="e.g., 36AABCU9603R1ZM" />
+            </div>
+            <div class="col-md-3">
+              <button type="button" id="printReceiptBtn" class="btn btn-brand btn-sm rounded-pill w-100 py-2">
+                <i class="bi bi-printer-fill me-1"></i>Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Receipt Preview -->
+          <div id="receiptPreviewMount"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal (Admin Only) -->
+  <div class="modal fade" id="addProductModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow" style="border-radius: 1rem;">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title font-display fw-bold">Add Catalog Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="addProductForm">
+          <div class="modal-body vstack gap-3">
+            <input type="text" class="form-control" id="newProdName" placeholder="Product Name *" required />
+            <select class="form-select" id="newProdCat" required>
+              <option value="fresh_cuts">Fresh Cuts</option>
+              <option value="marinated">Marinated</option>
+              <option value="compost">Compost</option>
+              <option value="livestock">Live Stock</option>
+            </select>
+            <div class="row g-2">
+              <div class="col-4"><input type="text" class="form-control" id="newProdUnit" placeholder="Unit (500g) *" required /></div>
+              <div class="col-4"><input type="number" step="0.01" class="form-control" id="newProdPrice" placeholder="Price *" required /></div>
+              <div class="col-4"><input type="number" step="0.5" class="form-control" id="newProdStock" placeholder="Stock Qty *" required /></div>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newProdInquiry" />
+              <label class="form-check-label small" for="newProdInquiry">Inquiry-only item (hide cart button on storefront)</label>
+            </div>
+            <div>
+              <label class="form-label small fw-semibold mb-1">Product Photo (optional)</label>
+              <input type="file" class="form-control form-control-sm" id="newProdImg" accept="image/*" />
+            </div>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="submit" id="saveNewProdBtn" class="btn btn-brand rounded-pill w-100 py-2">Save to Catalog</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for quick Admin photo replacement -->
+  <input type="file" id="quickImgInput" accept="image/*" class="d-none" />
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert">
+      <div class="d-flex">
+        <div id="toastBody" class="toast-body small"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { supabase, APP_CONFIG, escapeHtml, formatMoney } from './config.js';
+
+    const BILLING_DEFAULTS = {
+      farmName: APP_CONFIG.farmName || 'Divya Agro Farms',
+      gstin: APP_CONFIG.gstin || '36XXXXXXXXXX1Z5',
+      farmAddress: APP_CONFIG.farmAddress || 'Farm-Direct Dispatch Center, Telangana',
+      farmPhone: APP_CONFIG.farmPhone || APP_CONFIG.whatsappNumber || '',
+      defaultGstMode: APP_CONFIG.defaultGstMode || '0'
+    };
+
+    document.getElementById('loginFarmName').textContent = BILLING_DEFAULTS.farmName;
+    document.getElementById('navFarmName').textContent = BILLING_DEFAULTS.farmName;
+    document.getElementById('gstModeSelect').value = BILLING_DEFAULTS.defaultGstMode;
+
+    let currentRole = null;
+    let allOrders = [];
+    let allStock = [];
+    let allInquiries = [];
+    let activeReceiptOrder = null;
+    let pendingImgProductId = null;
+
+    const orderStatuses = ['Pending', 'Confirmed', 'Packed', 'Out for Delivery', 'Delivered', 'Cancelled'];
+    const inquiryStatuses = ['New', 'Contacted', 'Quoted', 'Closed'];
+    const statusBadgeStyles = {
+      Pending: 'bg-warning-subtle text-dark border border-warning-subtle',
+      Confirmed: 'bg-info-subtle text-dark border border-info-subtle',
+      Packed: 'bg-primary-subtle text-primary border border-primary-subtle',
+      'Out for Delivery': 'bg-dark text-white',
+      Delivered: 'bg-success-subtle text-success border border-success-subtle',
+      Cancelled: 'bg-danger-subtle text-danger border border-danger-subtle'
+    };
+
+    function showToast(message) {
+      document.getElementById('toastBody').textContent = message;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
+    }
+
+    async function checkSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return showLogin();
+
+      const { data: profile, error } = await supabase
+        .from('staff_profiles')
+        .select('full_name, role')
+        .eq('id', session.user.id)
+        .single();
+
+      if (error || !profile) {
+        await supabase.auth.signOut();
+        showLogin('This account does not have Admin or Manager privileges.');
+        return;
+      }
+
+      currentRole = profile.role;
+      document.getElementById('loginView').classList.add('d-none');
+      document.getElementById('dashboardView').classList.remove('d-none');
+      document.getElementById('staffName').textContent = profile.full_name;
+      document.getElementById('roleBadge').textContent = currentRole;
+      document.getElementById('openAddProductBtn').classList.toggle('d-none', currentRole !== 'Admin');
+
+      await refreshAll();
+      subscribeRealtime();
+    }
+
+    function showLogin(errMsg = '') {
+      document.getElementById('dashboardView').classList.add('d-none');
+      document.getElementById('loginView').classList.remove('d-none');
+      const errEl = document.getElementById('loginError');
+      errEl.textContent = errMsg;
+      errEl.classList.toggle('d-none', !errMsg);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value
+      });
+      btn.disabled = false;
+      if (error) return showLogin(error.message);
+      checkSession();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      location.reload();
+    });
+
+    document.getElementById('refreshNowBtn').addEventListener('click', async () => {
+      await refreshAll();
+      showToast('Dashboard synced');
+    });
+
+    async function refreshAll() {
+      const [ordRes, stkRes, inqRes] = await Promise.all([
+        supabase.from('orders').select('*').order('created_at', { ascending: false }).limit(150),
+        supabase.from('product_stock').select('*').order('category').order('name'),
+        supabase.from('inquiries').select('*').order('created_at', { ascending: false }).limit(100)
+      ]);
+      allOrders = ordRes.data || [];
+      allStock = stkRes.data || [];
+      allInquiries = inqRes.data || [];
+
+      renderKpis();
+      renderOrders();
+      renderStock();
+      renderInquiries();
+    }
+
+    function renderKpis() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const pendingCount = allOrders.filter(o => o.status === 'Pending').length;
+      const todayRev = allOrders
+        .filter(o => o.created_at.slice(0, 10) === todayStr && o.status !== 'Cancelled')
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      const openInq = allInquiries.filter(i => i.status === 'New' || i.status === 'Contacted').length;
+      const lowStock = allStock.filter(s => s.is_active && Number(s.stock_qty) < 5).length;
+
+      document.getElementById('kpiPending').textContent = pendingCount;
+      document.getElementById('kpiRevenue').textContent = formatMoney(todayRev);
+      document.getElementById('kpiInquiries').textContent = openInq;
+      document.getElementById('kpiLowStock').textContent = lowStock;
+    }
+
+    function renderOrders() {
+      const filter = document.getElementById('orderFilter').value;
+      const q = document.getElementById('orderSearch').value.trim().toLowerCase();
+
+      const list = allOrders.filter(o => {
+        const matchesStatus = filter === 'all' || o.status === filter;
+        const matchesQuery = !q ||
+          (o.order_number || '').toLowerCase().includes(q) ||
+          (o.customer_name || '').toLowerCase().includes(q) ||
+          (o.phone || '').toLowerCase().includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      const tbody = document.getElementById('ordersTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">No matching orders found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => {
+        const itemsHtml = (o.items || [])
+          .map(i => `<div class="text-nowrap">${escapeHtml(i.name)} <span class="text-muted">&times; ${i.qty}</span></div>`)
+          .join('');
+
+        const cleanPhone = String(o.phone || '').replace(/\D/g, '');
+        const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+        const waMsg = encodeURIComponent(
+          `Hello ${o.customer_name}, update on your ${BILLING_DEFAULTS.farmName} order ${o.order_number}: Status is now ${o.status}. Total: ${formatMoney(o.total_amount)}.`
+        );
+
+        const statusOptions = orderStatuses
+          .map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`)
+          .join('');
+        const pillClass = statusBadgeStyles[o.status] || 'bg-light text-dark';
+
+        return `
+          <tr>
+            <td>
+              <div class="fw-bold">${escapeHtml(o.order_number)}</div>
+              <small class="text-muted">${new Date(o.created_at).toLocaleString()}</small>
+              <div class="mt-1"><span class="badge rounded-pill ${pillClass}">${escapeHtml(o.status)}</span></div>
+            </td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(o.customer_name)}</div>
+              <div class="text-muted">${escapeHtml(o.phone)}</div>
+              <div class="text-muted text-truncate" style="max-width: 240px;" title="${escapeHtml(o.delivery_address)}">${escapeHtml(o.delivery_address)}</div>
+              <span class="badge bg-light text-dark border mt-1">${escapeHtml(o.delivery_slot || 'Standard')}</span>
+            </td>
+            <td>${itemsHtml}</td>
+            <td>
+              <div class="fw-bold">${formatMoney(o.total_amount)}</div>
+              <span class="badge bg-secondary-subtle text-dark">${escapeHtml(o.payment_mode || 'COD')}</span>
+              ${o.payment_ref ? `<div class="text-muted" style="font-size: 0.72rem;">UTR: ${escapeHtml(o.payment_ref)}</div>` : ''}
+            </td>
+            <td>
+              <select class="form-select form-select-sm order-status-select" data-id="${o.id}">
+                ${statusOptions}
+              </select>
+            </td>
+            <td class="text-end text-nowrap">
+              <button class="btn btn-soft-brand btn-sm rounded-pill px-2 me-1 open-receipt-btn" data-id="${o.id}" title="Print GST Receipt">
+                <i class="bi bi-printer-fill me-1"></i>Bill
+              </button>
+              <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-success btn-sm rounded-pill" title="Send WhatsApp Update">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderStock() {
+      const isAdmin = currentRole === 'Admin';
+      const tbody = document.getElementById('stockTableBody');
+      tbody.innerHTML = allStock.map(p => {
+        const thumb = p.image_url
+          ? `<img src="${escapeHtml(p.image_url)}" alt="" class="stock-thumb" />`
+          : `<div class="stock-thumb d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image"></i></div>`;
+
+        const imgUploadBtn = isAdmin
+          ? `<button class="btn btn-link btn-sm p-0 text-decoration-none change-img-btn" style="font-size: 0.72rem; color: var(--brand-dark);" data-id="${p.id}">
+               <i class="bi bi-camera me-1"></i>${p.image_url ? 'Change photo' : 'Add photo'}
+             </button>`
+          : '';
+
+        return `
+          <tr data-prod-row="${p.id}">
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                ${thumb}
+                <div>
+                  <div class="fw-semibold">${escapeHtml(p.name)}</div>
+                  <small class="text-muted">${escapeHtml(p.unit)}${p.is_inquiry_only ? ' &bull; Inquiry Only' : ''}</small>
+                  <div>${imgUploadBtn}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge bg-light text-dark border">${escapeHtml(p.category)}</span></td>
+            <td>
+              <input type="number" step="0.01" class="form-control form-control-sm prod-price"
+                value="${Number(p.price)}" ${isAdmin ? '' : 'disabled'} />
+            </td>
+            <td>
+              <input type="number" step="0.5" class="form-control form-control-sm prod-qty"
+                value="${Number(p.stock_qty)}" />
+            </td>
+            <td>
+              <div class="form-check form-switch m-0">
+                <input type="checkbox" class="form-check-input prod-active" ${p.is_active ? 'checked' : ''} />
+              </div>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-brand btn-sm rounded-pill px-3 save-stock-btn" data-id="${p.id}">Save</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderInquiries() {
+      const tbody = document.getElementById('inquiriesTableBody');
+      if (!allInquiries.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">No inquiries yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allInquiries.map(i => {
+        const cleanPhone = String(i.phone || '').replace(/\D/g, '');
+        const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+        const waMsg = encodeURIComponent(
+          `Hello ${i.name}, thank you for contacting ${BILLING_DEFAULTS.farmName} regarding ${i.inquiry_type} (${i.quantity_needed}).`
+        );
+        const opts = inquiryStatuses
+          .map(st => `<option value="${st}" ${i.status === st ? 'selected' : ''}>${st}</option>`)
+          .join('');
+        return `
+          <tr>
+            <td>${new Date(i.created_at).toLocaleDateString()}</td>
+            <td><span class="badge rounded-pill" style="background: var(--brand-soft); color: var(--brand-dark);">${escapeHtml(i.inquiry_type)}</span></td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(i.name)}</div>
+              <small class="text-muted">${escapeHtml(i.phone)}</small>
+            </td>
+            <td>
+              <div><strong>Qty:</strong> ${escapeHtml(i.quantity_needed)}</div>
+              <div class="text-muted">${escapeHtml(i.notes || '')}</div>
+            </td>
+            <td>
+              <select class="form-select form-select-sm inq-status-select" data-id="${i.id}">${opts}</select>
+            </td>
+            <td class="text-end">
+              <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-success btn-sm rounded-pill">
+                <i class="bi bi-whatsapp me-1"></i>Reply
+              </a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ==========================================
+    // PRINTABLE GST RECEIPT BUILDER
+    // ==========================================
+    function buildReceiptHtml(order) {
+      const mode = document.getElementById('gstModeSelect').value;
+      const buyerGstin = document.getElementById('buyerGstinInput').value.trim().toUpperCase();
+      const rawTotal = Number(order.total_amount || 0);
+
+      let docTitle = 'BILL OF SUPPLY';
+      let taxableValue = rawTotal;
+      let cgst = 0;
+      let sgst = 0;
+      let grandTotal = rawTotal;
+      let taxNote = 'Fresh / Unpackaged Agricultural Produce — 0% GST Exempt';
+
+      if (mode === '5_incl') {
+        docTitle = 'TAX INVOICE';
+        taxableValue = rawTotal / 1.05;
+        const totalTax = rawTotal - taxableValue;
+        cgst = totalTax / 2;
+        sgst = totalTax / 2;
+        grandTotal = rawTotal;
+        taxNote = 'Prices inclusive of 5% GST (2.5% CGST + 2.5% SGST)';
+      } else if (mode === '5_excl') {
+        docTitle = 'TAX INVOICE';
+        taxableValue = rawTotal;
+        cgst = rawTotal * 0.025;
+        sgst = rawTotal * 0.025;
+        grandTotal = rawTotal + cgst + sgst;
+        taxNote = '5% GST applied (2.5% CGST + 2.5% SGST)';
+      }
+
+      const itemRows = (order.items || []).map((item, idx) => {
+        const unitRate = Number(item.unit_price ?? item.price ?? 0);
+        const lineAmt = Number(item.line_total ?? (unitRate * Number(item.qty || 0)));
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(item.name)}</div>
+              ${item.unit ? `<small class="text-muted">${escapeHtml(item.unit)}</small>` : ''}
+            </td>
+            <td class="text-center">${item.qty}</td>
+            <td class="text-end">${formatMoney(unitRate)}</td>
+            <td class="text-end fw-semibold">${formatMoney(lineAmt)}</td>
+          </tr>`;
+      }).join('');
+
+      return `
+        <div class="receipt-paper">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <h4 class="font-display fw-bold mb-1" style="color: #8F3527;">${escapeHtml(BILLING_DEFAULTS.farmName)}</h4>
+              <div class="small text-muted">${escapeHtml(BILLING_DEFAULTS.farmAddress)}</div>
+              <div class="small text-muted">Phone: ${escapeHtml(BILLING_DEFAULTS.farmPhone)}</div>
+              <div class="small fw-semibold mt-1">GSTIN: ${escapeHtml(BILLING_DEFAULTS.gstin)}</div>
+            </div>
+            <div class="text-end">
+              <div class="fw-bold fs-6">${docTitle}</div>
+              <div class="small"><strong>Invoice No:</strong> ${escapeHtml(order.order_number)}</div>
+              <div class="small text-muted">Date: ${new Date(order.created_at).toLocaleString()}</div>
+              <div class="small text-muted">Status: ${escapeHtml(order.status)}</div>
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="row g-2 small">
+            <div class="col-7">
+              <div class="text-uppercase text-muted" style="font-size: 0.7rem;">Billed &amp; Delivered To</div>
+              <div class="fw-bold">${escapeHtml(order.customer_name)}</div>
+              <div>${escapeHtml(order.delivery_address)}</div>
+              <div>Phone: ${escapeHtml(order.phone)}</div>
+              ${buyerGstin ? `<div class="fw-semibold mt-1">Buyer GSTIN: ${escapeHtml(buyerGstin)}</div>` : ''}
+            </div>
+            <div class="col-5 text-end">
+              <div class="text-uppercase text-muted" style="font-size: 0.7rem;">Fulfillment &amp; Payment</div>
+              <div><strong>Slot:</strong> ${escapeHtml(order.delivery_slot || 'Standard')}</div>
+              <div><strong>Payment:</strong> ${escapeHtml(order.payment_mode || 'COD')}</div>
+              ${order.payment_ref ? `<div><strong>UTR Ref:</strong> ${escapeHtml(order.payment_ref)}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <table class="table table-sm align-middle mb-2">
+            <thead>
+              <tr>
+                <th style="width: 34px;">#</th>
+                <th>Item Description</th>
+                <th class="text-center" style="width: 60px;">Qty</th>
+                <th class="text-end" style="width: 95px;">Rate</th>
+                <th class="text-end" style="width: 105px;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>${itemRows}</tbody>
+          </table>
+
+          <div class="row justify-content-end mt-3">
+            <div class="col-sm-6 col-md-5">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">Taxable Value</span>
+                <span>${formatMoney(taxableValue)}</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-muted">CGST (${mode === '0' ? '0%' : '2.5%'})</span>
+                <span>${formatMoney(cgst)}</span>
+              </div>
+              <div class="d-flex justify-content-between small mb-2">
+                <span class="text-muted">SGST (${mode === '0' ? '0%' : '2.5%'})</span>
+                <span>${formatMoney(sgst)}</span>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6">
+                <span>Grand Total</span>
+                <span>${formatMoney(grandTotal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="d-flex justify-content-between align-items-end small text-muted">
+            <div>
+              <div>${taxNote}</div>
+              <div>Thank you for ordering fresh &amp; direct from ${escapeHtml(BILLING_DEFAULTS.farmName)}.</div>
+            </div>
+            <div class="text-end">
+              <div class="fw-semibold text-dark">Authorized Signatory</div>
+              <div style="font-size: 0.72rem;">Computer-generated receipt</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderActiveReceipt() {
+      if (!activeReceiptOrder) return;
+      const html = buildReceiptHtml(activeReceiptOrder);
+      document.getElementById('receiptPreviewMount').innerHTML = html;
+      document.getElementById('printPortal').innerHTML = html;
+    }
+
+    document.getElementById('gstModeSelect').addEventListener('change', renderActiveReceipt);
+    document.getElementById('buyerGstinInput').addEventListener('input', renderActiveReceipt);
+    document.getElementById('printReceiptBtn').addEventListener('click', () => {
+      renderActiveReceipt();
+      window.print();
+    });
+
+    // ==========================================
+    // EVENT HANDLERS
+    // ==========================================
+
+    // Order table clicks (Bill button & status dropdown)
+    document.getElementById('ordersTableBody').addEventListener('click', e => {
+      const billBtn = e.target.closest('.open-receipt-btn');
+      if (!billBtn) return;
+      const order = allOrders.find(o => o.id === billBtn.dataset.id);
+      if (!order) return;
+      activeReceiptOrder = order;
+      document.getElementById('buyerGstinInput').value = '';
+      renderActiveReceipt();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('receiptModal')).show();
+    });
+
+    document.getElementById('ordersTableBody').addEventListener('change', async e => {
+      const sel = e.target.closest('.order-status-select');
+      if (!sel) return;
+      const { error } = await supabase.from('orders').update({ status: sel.value }).eq('id', sel.dataset.id);
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast(`Order marked as ${sel.value}`);
+      refreshAll();
+    });
+
+    document.getElementById('orderFilter').addEventListener('change', renderOrders);
+    document.getElementById('orderSearch').addEventListener('input', renderOrders);
+
+    // Stock table clicks (Save row & Admin photo upload)
+    document.getElementById('stockTableBody').addEventListener('click', async e => {
+      const imgBtn = e.target.closest('.change-img-btn');
+      if (imgBtn) {
+        pendingImgProductId = imgBtn.dataset.id;
+        document.getElementById('quickImgInput').click();
+        return;
+      }
+
+      const btn = e.target.closest('.save-stock-btn');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      const payload = {
+        stock_qty: Number(row.querySelector('.prod-qty').value),
+        is_active: row.querySelector('.prod-active').checked,
+        updated_at: new Date().toISOString()
+      };
+      if (currentRole === 'Admin') {
+        payload.price = Number(row.querySelector('.prod-price').value);
+      }
+
+      btn.disabled = true;
+      const { error } = await supabase.from('product_stock').update(payload).eq('id', btn.dataset.id);
+      btn.disabled = false;
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast('Inventory updated');
+      refreshAll();
+    });
+
+    // Quick photo replacement for existing products (Admin)
+    document.getElementById('quickImgInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file || !pendingImgProductId) return;
+
+      const ext = file.name.split('.').pop();
+      const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      showToast('Uploading product photo...');
+
+      const { error: upErr } = await supabase.storage.from('product-images').upload(filePath, file);
+      if (upErr) {
+        e.target.value = '';
+        return showToast(`Upload failed: ${upErr.message}`);
+      }
+
+      const imageUrl = supabase.storage.from('product-images').getPublicUrl(filePath).data.publicUrl;
+      const { error } = await supabase
+        .from('product_stock')
+        .update({ image_url: imageUrl, updated_at: new Date().toISOString() })
+        .eq('id', pendingImgProductId);
+
+      e.target.value = '';
+      pendingImgProductId = null;
+      if (error) return showToast(`Could not save photo URL: ${error.message}`);
+      showToast('Product photo updated');
+      refreshAll();
+    });
+
+    // Inquiry status change
+    document.getElementById('inquiriesTableBody').addEventListener('change', async e => {
+      const sel = e.target.closest('.inq-status-select');
+      if (!sel) return;
+      const { error } = await supabase.from('inquiries').update({ status: sel.value }).eq('id', sel.dataset.id);
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast(`Inquiry updated to ${sel.value}`);
+      refreshAll();
+    });
+
+    // Add new product (Admin)
+    document.getElementById('addProductForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('saveNewProdBtn');
+      btn.disabled = true;
+
+      let imageUrl = null;
+      const file = document.getElementById('newProdImg').files[0];
+      if (file) {
+        const ext = file.name.split('.').pop();
+        const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const { error: upErr } = await supabase.storage.from('product-images').upload(filePath, file);
+        if (upErr) {
+          btn.disabled = false;
+          return showToast(`Image upload failed: ${upErr.message}`);
+        }
+        imageUrl = supabase.storage.from('product-images').getPublicUrl(filePath).data.publicUrl;
+      }
+
+      const { error } = await supabase.from('product_stock').insert([{
+        name: document.getElementById('newProdName').value.trim(),
+        category: document.getElementById('newProdCat').value,
+        unit: document.getElementById('newProdUnit').value.trim(),
+        price: Number(document.getElementById('newProdPrice').value),
+        stock_qty: Number(document.getElementById('newProdStock').value),
+        is_inquiry_only: document.getElementById('newProdInquiry').checked,
+        image_url: imageUrl
+      }]);
+
+      btn.disabled = false;
+      if (error) return showToast(`Error: ${error.message}`);
+
+      document.getElementById('addProductForm').reset();
+      bootstrap.Modal.getInstance(document.getElementById('addProductModal'))?.hide();
+      showToast('Product added to storefront');
+      refreshAll();
+    });
+
+    // Export Orders CSV
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const headers = ['Order Number', 'Date', 'Customer', 'Phone', 'Slot', 'Payment', 'UTR', 'Total', 'Status'];
+      const rows = allOrders.map(o => [
+        o.order_number,
+        new Date(o.created_at).toLocaleString(),
+        o.customer_name,
+        o.phone,
+        o.delivery_slot || '',
+        o.payment_mode || 'COD',
+        o.payment_ref || '',
+        o.total_amount,
+        o.status
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `farm-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+    });
+
+    // Real-time incoming alerts
+    function subscribeRealtime() {
+      supabase
+        .channel('admin-realtime-v2')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, payload => {
+          showToast(`New Order: ${payload.new.order_number} (${formatMoney(payload.new.total_amount)})`);
+          refreshAll();
+        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'inquiries' }, payload => {
+          showToast(`New Inquiry from ${payload.new.name}`);
+          refreshAll();
+        })
+        .subscribe();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
