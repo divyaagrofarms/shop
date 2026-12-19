@@ -25,3 +25,4 @@ export function escapeHtml(str = '') {
 export function formatMoney(amount) {
   return `${APP_CONFIG.currency}${Number(amount || 0).toFixed(2)}`;
 }
+
