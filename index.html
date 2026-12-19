@@ -1246,6 +1246,110 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'product_stock' }, loadProducts)
       .subscribe();
 
+    // Optional: Paste this line inside your checkoutForm submit handler right after order confirmation:
+// localStorage.setItem('last_farm_order', JSON.stringify({ order_number: data.order_number, phone: document.getElementById('custPhone').value.trim() }));
+
+const TRACK_STAGES = [
+  { key: 'Pending', label: 'Placed', icon: 'bi-receipt' },
+  { key: 'Confirmed', label: 'Confirmed', icon: 'bi-check2' },
+  { key: 'Packed', label: 'Packed', icon: 'bi-box-seam' },
+  { key: 'Out for Delivery', label: 'On Way', icon: 'bi-truck' },
+  { key: 'Delivered', label: 'Delivered', icon: 'bi-house-check' }
+];
+
+// Auto-fill customer's most recent order on this device
+document.getElementById('trackOrderModal').addEventListener('show.bs.modal', () => {
+  const saved = JSON.parse(localStorage.getItem('last_farm_order') || 'null');
+  if (saved && !document.getElementById('trackOrderNum').value) {
+    document.getElementById('trackOrderNum').value = saved.order_number || '';
+    document.getElementById('trackPhone').value = saved.phone || '';
+  }
+});
+
+async function fetchTrackedOrder() {
+  const orderNum = document.getElementById('trackOrderNum').value.trim().toUpperCase();
+  const phone = document.getElementById('trackPhone').value.trim();
+  const btn = document.getElementById('trackSubmitBtn');
+  const errEl = document.getElementById('trackError');
+  const resEl = document.getElementById('trackResult');
+
+  errEl.classList.add('d-none');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Checking...';
+
+  const { data, error } = await supabase.rpc('track_order', {
+    p_order_number: orderNum,
+    p_phone: phone
+  });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="bi bi-search me-1"></i>Check Live Status';
+
+  if (error) {
+    resEl.classList.add('d-none');
+    errEl.textContent = error.message;
+    errEl.classList.remove('d-none');
+    return;
+  }
+
+  if (!data || !data.found) {
+    resEl.classList.add('d-none');
+    errEl.textContent = 'No matching order found. Check your order number and 10-digit phone number.';
+    errEl.classList.remove('d-none');
+    return;
+  }
+
+  document.getElementById('trOrderNum').textContent = data.order_number;
+  document.getElementById('trMeta').textContent = `${data.customer_name} • ${new Date(data.created_at).toLocaleString()}`;
+  document.getElementById('trSlot').textContent = data.delivery_slot || 'Standard';
+  document.getElementById('trPayment').textContent = data.payment_mode || 'COD';
+  document.getElementById('trTotal').textContent = formatMoney(data.total_amount);
+
+  const badge = document.getElementById('trStatusBadge');
+  badge.textContent = data.status;
+  badge.className = 'badge rounded-pill ' + (
+    data.status === 'Delivered' ? 'bg-success' :
+    data.status === 'Cancelled' ? 'bg-danger' : 'bg-warning text-dark'
+  );
+
+  const isCancelled = data.status === 'Cancelled';
+  document.getElementById('trCancelledBox').classList.toggle('d-none', !isCancelled);
+  const stepperEl = document.getElementById('trStepper');
+  stepperEl.classList.toggle('d-none', isCancelled);
+
+  if (!isCancelled) {
+    const activeIdx = TRACK_STAGES.findIndex(s => s.key === data.status);
+    stepperEl.innerHTML = TRACK_STAGES.map((stage, idx) => {
+      const stateClass = idx < activeIdx ? 'done' : idx === activeIdx ? 'current' : '';
+      return `
+        <div class="track-step ${stateClass}">
+          <div class="track-dot"><i class="bi ${stage.icon}"></i></div>
+          <div class="track-label">${stage.label}</div>
+        </div>`;
+    }).join('');
+  }
+
+  document.getElementById('trItems').innerHTML = (data.items || []).map(item => `
+    <div class="d-flex justify-content-between">
+      <span>${escapeHtml(item.name)} &times; ${item.qty}</span>
+      <span>${formatMoney(item.line_total)}</span>
+    </div>`).join('');
+
+  const waHelp = encodeURIComponent(`Hi ${APP_CONFIG.farmName}, I'm checking on my order ${data.order_number} (Status: ${data.status}).`);
+  document.getElementById('trWaHelpBtn').href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${waHelp}`;
+
+  resEl.classList.remove('d-none');
+}
+
+document.getElementById('trackOrderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  fetchTrackedOrder();
+});
+document.getElementById('trRefreshBtn').addEventListener('click', fetchTrackedOrder);
+
+localStorage.setItem
+
+    
     loadProducts();
 
     
