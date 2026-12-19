@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root { --brand: #B84A39; --brand-dark: #8E3528; }
+    body { background-color: #f6f3ef; }
+    .btn-brand { background-color: var(--brand); color: #fff; border: none; }
+    .btn-brand:hover { background-color: var(--brand-dark); color: #fff; }
+    .kpi-card { border: 1px solid #e6ddd4; border-radius: 0.75rem; background: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="loginView" class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-sm p-4" style="max-width: 380px; width: 100%;">
+      <h4 class="fw-bold mb-1" style="color: var(--brand);">Farm Staff Login</h4>
+      <p class="small text-muted mb-3">Sign in with your Admin or Manager account</p>
+      <form id="loginForm" class="vstack gap-3">
+        <input type="email" class="form-control" id="loginEmail" placeholder="Email" required />
+        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required />
+        <div id="loginError" class="alert alert-danger small py-2 mb-0 d-none"></div>
+        <button type="submit" id="loginBtn" class="btn btn-brand w-100">Sign In</button>
+      </form>
+      <a href="index.html" class="btn btn-link btn-sm text-decoration-none mt-2">&larr; Back to Storefront</a>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="d-none">
+    <nav class="navbar bg-white border-bottom sticky-top px-3 py-2">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fw-bold" style="color: var(--brand);">Farm Operations</span>
+          <span id="roleBadge" class="badge bg-dark"></span>
+          <span class="badge bg-success-subtle text-success"><i class="bi bi-broadcast me-1"></i>Live</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span id="staffName" class="small text-muted d-none d-md-inline"></span>
+          <a href="index.html" target="_blank" class="btn btn-outline-secondary btn-sm">View Store</a>
+          <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid py-4 px-3 px-md-4">
+      <!-- KPI Row -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="kpi-card p-3">
+            <div class="small text-muted">Pending Orders</div>
+            <div id="kpiPending" class="fs-3 fw-bold">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card p-3">
+            <div class="small text-muted">Today's Revenue</div>
+            <div id="kpiRevenue" class="fs-3 fw-bold">₹0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card p-3">
+            <div class="small text-muted">Open Inquiries</div>
+            <div id="kpiInquiries" class="fs-3 fw-bold">0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi-card p-3">
+            <div class="small text-muted">Low Stock (Under 5)</div>
+            <div id="kpiLowStock" class="fs-3 fw-bold text-danger">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabOrders">Orders</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabStock">Daily Stock</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabInquiries">Inquiries</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Orders Tab -->
+        <div class="tab-pane fade show active" id="tabOrders">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <select id="orderFilter" class="form-select form-select-sm" style="max-width: 200px;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Packed">Packed</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button id="exportCsvBtn" class="btn btn-outline-dark btn-sm">
+              <i class="bi bi-download me-1"></i>Export Orders CSV
+            </button>
+          </div>
+          <div class="table-responsive bg-white rounded border">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Order</th>
+                  <th>Customer &amp; Slot</th>
+                  <th>Items</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Daily Stock Tab -->
+        <div class="tab-pane fade" id="tabStock">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="small text-muted">Managers can update stock &amp; visibility; Admins can also edit prices and add items.</span>
+            <button id="openAddProductBtn" class="btn btn-brand btn-sm d-none" data-bs-toggle="modal" data-bs-target="#addProductModal">
+              <i class="bi bi-plus-lg me-1"></i>Add Product
+            </button>
+          </div>
+          <div class="table-responsive bg-white rounded border">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th style="width:120px;">Price (₹)</th>
+                  <th style="width:110px;">Stock Qty</th>
+                  <th>Active</th>
+                  <th>Save</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inquiries Tab -->
+        <div class="tab-pane fade" id="tabInquiries">
+          <div class="table-responsive bg-white rounded border">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Contact</th>
+                  <th>Quantity &amp; Notes</th>
+                  <th>Status</th>
+                  <th>WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal (Admin Only) -->
+  <div class="modal fade" id="addProductModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Add Catalog Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="addProductForm">
+          <div class="modal-body vstack gap-2">
+            <input type="text" class="form-control" id="newProdName" placeholder="Product Name *" required />
+            <select class="form-select" id="newProdCat" required>
+              <option value="fresh_cuts">Fresh Cuts</option>
+              <option value="marinated">Marinated</option>
+              <option value="compost">Compost</option>
+              <option value="livestock">Live Stock</option>
+            </select>
+            <div class="row g-2">
+              <div class="col-4"><input type="text" class="form-control" id="newProdUnit" placeholder="Unit (500g) *" required /></div>
+              <div class="col-4"><input type="number" step="0.01" class="form-control" id="newProdPrice" placeholder="Price *" required /></div>
+              <div class="col-4"><input type="number" step="0.5" class="form-control" id="newProdStock" placeholder="Stock Qty *" required /></div>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newProdInquiry" />
+              <label class="form-check-label small" for="newProdInquiry">Inquiry-only item (disable direct cart checkout)</label>
+            </div>
+            <div>
+              <label class="form-label small mb-1">Product Image (optional, uploads to Supabase Storage)</label>
+              <input type="file" class="form-control form-control-sm" id="newProdImg" accept="image/*" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" id="saveNewProdBtn" class="btn btn-brand w-100">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div id="toastBody" class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { supabase, escapeHtml, formatMoney } from './config.js';
+
+    let currentRole = null;
+    let allOrders = [];
+    let allStock = [];
+    let allInquiries = [];
+
+    const orderStatuses = ['Pending', 'Confirmed', 'Packed', 'Out for Delivery', 'Delivered', 'Cancelled'];
+    const inquiryStatuses = ['New', 'Contacted', 'Quoted', 'Closed'];
+
+    function showToast(message) {
+      document.getElementById('toastBody').textContent = message;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
+    }
+
+    async function checkSession() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return showLogin();
+
+      const { data: profile, error } = await supabase
+        .from('staff_profiles')
+        .select('full_name, role')
+        .eq('id', session.user.id)
+        .single();
+
+      if (error || !profile) {
+        await supabase.auth.signOut();
+        showLogin('This user does not have Admin or Manager permissions.');
+        return;
+      }
+
+      currentRole = profile.role;
+      document.getElementById('loginView').classList.add('d-none');
+      document.getElementById('dashboardView').classList.remove('d-none');
+      document.getElementById('staffName').textContent = profile.full_name;
+      document.getElementById('roleBadge').textContent = currentRole;
+      document.getElementById('openAddProductBtn').classList.toggle('d-none', currentRole !== 'Admin');
+
+      await refreshAll();
+      subscribeRealtime();
+    }
+
+    function showLogin(errMsg = '') {
+      document.getElementById('dashboardView').classList.add('d-none');
+      document.getElementById('loginView').classList.remove('d-none');
+      const errEl = document.getElementById('loginError');
+      if (errMsg) {
+        errEl.textContent = errMsg;
+        errEl.classList.remove('d-none');
+      } else {
+        errEl.classList.add('d-none');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value
+      });
+      btn.disabled = false;
+      if (error) return showLogin(error.message);
+      checkSession();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      location.reload();
+    });
+
+    async function refreshAll() {
+      const [ordRes, stkRes, inqRes] = await Promise.all([
+        supabase.from('orders').select('*').order('created_at', { ascending: false }).limit(100),
+        supabase.from('product_stock').select('*').order('category').order('name'),
+        supabase.from('inquiries').select('*').order('created_at', { ascending: false }).limit(100)
+      ]);
+      allOrders = ordRes.data || [];
+      allStock = stkRes.data || [];
+      allInquiries = inqRes.data || [];
+
+      renderKpis();
+      renderOrders();
+      renderStock();
+      renderInquiries();
+    }
+
+    function renderKpis() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const pendingCount = allOrders.filter(o => o.status === 'Pending').length;
+      const todayRev = allOrders
+        .filter(o => o.created_at.slice(0, 10) === todayStr && o.status !== 'Cancelled')
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      const openInq = allInquiries.filter(i => i.status === 'New' || i.status === 'Contacted').length;
+      const lowStock = allStock.filter(s => s.is_active && Number(s.stock_qty) < 5).length;
+
+      document.getElementById('kpiPending').textContent = pendingCount;
+      document.getElementById('kpiRevenue').textContent = formatMoney(todayRev);
+      document.getElementById('kpiInquiries').textContent = openInq;
+      document.getElementById('kpiLowStock').textContent = lowStock;
+    }
+
+    function renderOrders() {
+      const filter = document.getElementById('orderFilter').value;
+      const list = filter === 'all' ? allOrders : allOrders.filter(o => o.status === filter);
+      const tbody = document.getElementById('ordersTableBody');
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No orders found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(o => {
+        const itemsHtml = (o.items || [])
+          .map(i => `<div>${escapeHtml(i.name)} &times; ${i.qty}</div>`)
+          .join('');
+        const cleanPhone = String(o.phone || '').replace(/\D/g, '');
+        const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+        const waMsg = encodeURIComponent(`Hello ${o.customer_name}, update on your order ${o.order_number}: Current status is ${o.status}. Total: ${formatMoney(o.total_amount)}.`);
+
+        const statusOptions = orderStatuses
+          .map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`)
+          .join('');
+
+        return `
+          <tr>
+            <td>
+              <div class="fw-bold">${escapeHtml(o.order_number)}</div>
+              <small class="text-muted">${new Date(o.created_at).toLocaleString()}</small>
+            </td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(o.customer_name)} (${escapeHtml(o.phone)})</div>
+              <div class="text-muted">${escapeHtml(o.delivery_address)}</div>
+              <span class="badge bg-light text-dark border mt-1">${escapeHtml(o.delivery_slot || '')}</span>
+            </td>
+            <td>${itemsHtml}</td>
+            <td>
+              <div class="fw-bold">${formatMoney(o.total_amount)}</div>
+              <span class="badge bg-secondary">${escapeHtml(o.payment_mode)}</span>
+              ${o.payment_ref ? `<div class="text-muted">Ref: ${escapeHtml(o.payment_ref)}</div>` : ''}
+            </td>
+            <td>
+              <select class="form-select form-select-sm order-status-select" data-id="${o.id}">
+                ${statusOptions}
+              </select>
+            </td>
+            <td>
+              <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-success btn-sm">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderStock() {
+      const isAdmin = currentRole === 'Admin';
+      const tbody = document.getElementById('stockTableBody');
+      tbody.innerHTML = allStock.map(p => `
+        <tr data-prod-row="${p.id}">
+          <td>
+            <div class="fw-semibold">${escapeHtml(p.name)}</div>
+            <small class="text-muted">${escapeHtml(p.unit)} ${p.is_inquiry_only ? '&bull; Inquiry Only' : ''}</small>
+          </td>
+          <td>${escapeHtml(p.category)}</td>
+          <td>
+            <input type="number" step="0.01" class="form-control form-control-sm prod-price"
+              value="${Number(p.price)}" ${isAdmin ? '' : 'disabled'} />
+          </td>
+          <td>
+            <input type="number" step="0.5" class="form-control form-control-sm prod-qty"
+              value="${Number(p.stock_qty)}" />
+          </td>
+          <td>
+            <input type="checkbox" class="form-check-input prod-active" ${p.is_active ? 'checked' : ''} />
+          </td>
+          <td>
+            <button class="btn btn-brand btn-sm save-stock-btn" data-id="${p.id}">Save</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderInquiries() {
+      const tbody = document.getElementById('inquiriesTableBody');
+      if (!allInquiries.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No inquiries yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allInquiries.map(i => {
+        const cleanPhone = String(i.phone || '').replace(/\D/g, '');
+        const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+        const waMsg = encodeURIComponent(`Hello ${i.name}, thank you for contacting us regarding ${i.inquiry_type} (${i.quantity_needed}).`);
+        const opts = inquiryStatuses
+          .map(st => `<option value="${st}" ${i.status === st ? 'selected' : ''}>${st}</option>`)
+          .join('');
+        return `
+          <tr>
+            <td>${new Date(i.created_at).toLocaleDateString()}</td>
+            <td><span class="badge bg-info-subtle text-dark">${escapeHtml(i.inquiry_type)}</span></td>
+            <td>
+              <div class="fw-semibold">${escapeHtml(i.name)}</div>
+              <small class="text-muted">${escapeHtml(i.phone)}</small>
+            </td>
+            <td>
+              <div><strong>Qty:</strong> ${escapeHtml(i.quantity_needed)}</div>
+              <div class="text-muted">${escapeHtml(i.notes || '')}</div>
+            </td>
+            <td>
+              <select class="form-select form-select-sm inq-status-select" data-id="${i.id}">${opts}</select>
+            </td>
+            <td>
+              <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn btn-success btn-sm">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // Order status change
+    document.getElementById('ordersTableBody').addEventListener('change', async e => {
+      const sel = e.target.closest('.order-status-select');
+      if (!sel) return;
+      const { error } = await supabase.from('orders').update({ status: sel.value }).eq('id', sel.dataset.id);
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast(`Order marked as ${sel.value}`);
+      refreshAll();
+    });
+
+    // Stock row save (respects Admin vs Manager DB guard)
+    document.getElementById('stockTableBody').addEventListener('click', async e => {
+      const btn = e.target.closest('.save-stock-btn');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      const payload = {
+        stock_qty: Number(row.querySelector('.prod-qty').value),
+        is_active: row.querySelector('.prod-active').checked,
+        updated_at: new Date().toISOString()
+      };
+      if (currentRole === 'Admin') {
+        payload.price = Number(row.querySelector('.prod-price').value);
+      }
+
+      btn.disabled = true;
+      const { error } = await supabase.from('product_stock').update(payload).eq('id', btn.dataset.id);
+      btn.disabled = false;
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast('Inventory updated');
+      refreshAll();
+    });
+
+    // Inquiry status change
+    document.getElementById('inquiriesTableBody').addEventListener('change', async e => {
+      const sel = e.target.closest('.inq-status-select');
+      if (!sel) return;
+      const { error } = await supabase.from('inquiries').update({ status: sel.value }).eq('id', sel.dataset.id);
+      if (error) return showToast(`Error: ${error.message}`);
+      showToast(`Inquiry updated to ${sel.value}`);
+      refreshAll();
+    });
+
+    // Add new product (Admin only)
+    document.getElementById('addProductForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('saveNewProdBtn');
+      btn.disabled = true;
+
+      let imageUrl = null;
+      const file = document.getElementById('newProdImg').files[0];
+      if (file) {
+        const ext = file.name.split('.').pop();
+        const filePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const { error: upErr } = await supabase.storage.from('product-images').upload(filePath, file);
+        if (upErr) {
+          btn.disabled = false;
+          return showToast(`Image upload failed: ${upErr.message}`);
+        }
+        imageUrl = supabase.storage.from('product-images').getPublicUrl(filePath).data.publicUrl;
+      }
+
+      const { error } = await supabase.from('product_stock').insert([{
+        name: document.getElementById('newProdName').value.trim(),
+        category: document.getElementById('newProdCat').value,
+        unit: document.getElementById('newProdUnit').value.trim(),
+        price: Number(document.getElementById('newProdPrice').value),
+        stock_qty: Number(document.getElementById('newProdStock').value),
+        is_inquiry_only: document.getElementById('newProdInquiry').checked,
+        image_url: imageUrl
+      }]);
+
+      btn.disabled = false;
+      if (error) return showToast(`Error: ${error.message}`);
+
+      document.getElementById('addProductForm').reset();
+      bootstrap.Modal.getInstance(document.getElementById('addProductModal'))?.hide();
+      showToast('New product added to catalog');
+      refreshAll();
+    });
+
+    // Export Orders CSV for Google Sheets / Accounting
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const headers = ['Order Number', 'Date', 'Customer', 'Phone', 'Slot', 'Payment', 'Total', 'Status'];
+      const rows = allOrders.map(o => [
+        o.order_number,
+        new Date(o.created_at).toLocaleString(),
+        o.customer_name,
+        o.phone,
+        o.delivery_slot || '',
+        o.payment_mode,
+        o.total_amount,
+        o.status
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `farm-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+    });
+
+    document.getElementById('orderFilter').addEventListener('change', renderOrders);
+
+    // Realtime order & inquiry alerts
+    function subscribeRealtime() {
+      supabase
+        .channel('admin-realtime')
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, payload => {
+          showToast(`New Order: ${payload.new.order_number} (${formatMoney(payload.new.total_amount)})`);
+          refreshAll();
+        })
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'inquiries' }, payload => {
+          showToast(`New Inquiry from ${payload.new.name}`);
+          refreshAll();
+        })
+        .subscribe();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
